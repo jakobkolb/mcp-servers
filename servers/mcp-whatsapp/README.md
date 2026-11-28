@@ -42,6 +42,13 @@ does not exist. Dates are ISO-8601; a value without a timezone is UTC.
    JIDs you want (comma-separated) and redeploy. Copy JIDs exactly as listed: WhatsApp may identify
    a contact by phone number (`…@s.whatsapp.net`) or by an opaque id (`…@lid`).
 
+### Running as non-root
+
+The image runs as UID 10001 (`USER` in the Dockerfile; `HOME=/tmp`). Both containers write only under `/store`, so that volume's files must belong to this UID:
+
+- **A new, empty volume** needs nothing as long as the provisioner makes it world-writable (microk8s-hostpath does; check yours). The bridge creates its databases as 10001.
+- **An existing store** (written by the earlier root-running image) must be handed over **before** the pod starts as 10001, or the bridge exits with `unable to open database file`: `kubectl exec … -c whatsapp-bridge -- chown -R 10001:10001 /store` while the old pod still runs (open SQLite files are not affected by an ownership change). A restored or copied-in store needs the same `chown`. The device session in `whatsapp.db` survives, so no re-pairing.
+
 ## Configuration
 
 | Variable | Default | Container | Description |

@@ -31,4 +31,10 @@ EXPOSE 8000
 ENV WHATSAPP_DB_PATH=/store/messages.db \
     WHATSAPP_STORE_DIR=/store
 
+# Unprivileged, and a UID no host account uses. Both containers of the pod write only under
+# /store, so that volume's files must belong to this UID: on an existing store, chown it once
+# before the pod starts as 10001 (knowledge-base#50); a fresh volume is created world-writable.
+ENV HOME=/tmp
+USER 10001:10001
+
 CMD ["mcp-whatsapp"]
