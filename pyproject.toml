@@ -5,6 +5,8 @@ requires-python = ">=3.12"
 
 [tool.uv.workspace]
 members = ["servers/*"]
+# A Node image, not a Python package: no pyproject.toml
+exclude = ["servers/obsidian-headless"]
 
 [dependency-groups]
 dev = [

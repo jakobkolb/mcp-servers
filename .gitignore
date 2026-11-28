@@ -222,3 +222,6 @@ __marimo__/
 .streamlit/secrets.toml
 *.test
 /bin/
+
+# Node image (servers/obsidian-headless)
+node_modules/

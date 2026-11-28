@@ -1,8 +1,8 @@
 SERVER        ?=
 SERVERS       := $(wildcard servers/*)
 DOCKERSERVERS := $(foreach d,$(SERVERS),$(if $(wildcard $(d)/Dockerfile),$(d)))
-# Scaffold directories (no production code) excluded from static analysis
-SCAFFOLD      := servers/example
+# Directories with no Python source under src/ (a scaffold, a Node image) are left out of static analysis
+SCAFFOLD      := servers/example servers/obsidian-headless
 MYPY_SRCS     := $(foreach d,$(filter-out $(SCAFFOLD),$(DOCKERSERVERS)),$(d)/src/)
 CHART_DIR     := chart/mcp-server
 
