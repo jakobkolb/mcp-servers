@@ -12,6 +12,7 @@ Each server lives under `servers/<name>/`, ships as a Docker container, and is m
 | [mcp-calendar](servers/mcp-calendar/) | Tool | Unified CalDAV view of iCloud, Gmail, and Nextcloud calendars |
 | [mcp-whatsapp](servers/mcp-whatsapp/) | Tool | Read-only WhatsApp with a chat allowlist; pairing via MCP (Go bridge sidecar + Python server) |
 | [mcp-print](servers/mcp-print/) | Tool | Print documents passed inline in the tool call via the host's CUPS (Chromium renderer sidecar) |
+| [mcp-hub](servers/mcp-hub/) | Proxy | One endpoint in front of the other servers: merges their tools under per-server prefixes and routes calls |
 
 ## Prerequisites
 

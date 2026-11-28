@@ -55,7 +55,7 @@ spec:
               value: {{ .Values.service.port | quote }}
             {{- range $key, $val := .Values.env }}
             - name: {{ $key }}
-              value: {{ $val | quote }}
+              value: {{ tpl (toString $val) $ | quote }}
             {{- end }}
             {{- range $key, $val := .Values.secretEnv }}
             - name: {{ $key }}

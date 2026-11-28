@@ -1,0 +1,16 @@
+# Example values for deploying mcp-hub, one MCP endpoint in front of the other servers.
+# helm upgrade --install hub chart/mcp-server -f chart/values/mcp-hub.yaml
+
+image:
+  repository: ghcr.io/jakobkolb/mcp-hub
+  tag: "latest"
+
+env:
+  # name=url pairs, comma separated. The name becomes the tool prefix (<name>_). env values
+  # are templates, so the release-prefixed service names of a sibling release can be written
+  # with {{ .Release.Name }}.
+  HUB_BACKENDS: >-
+    calendar=http://{{ .Release.Name }}-mcp-calendar:8000/mcp,
+    obsidian=http://{{ .Release.Name }}-mcp-obsidian:8080/mcp,
+    whatsapp=http://{{ .Release.Name }}-mcp-whatsapp:8000/mcp,
+    print=http://{{ .Release.Name }}-mcp-print:8000/mcp
