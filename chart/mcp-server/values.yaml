@@ -21,7 +21,9 @@ service:
 # expose them through the gateway (jakobkolb/mcp-oauth-gateway), which puts every
 # route behind oauth2-proxy.
 
-# Plain env vars (non-sensitive)
+# Plain env vars (non-sensitive). Values are rendered as templates, so one can refer to the
+# release: a server that talks to its siblings needs the release-prefixed service names, which
+# differ between staging and prod (mcp-hub: "http://{{ .Release.Name }}-mcp-calendar:8000/mcp").
 env: {}
   # OBSIDIAN_HOST: "127.0.0.1"
 

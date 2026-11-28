@@ -89,6 +89,42 @@ tests:
           path: spec.strategy.rollingUpdate.maxUnavailable
           value: 1
 
+  - it: renders env values as templates, so they can name the release's services
+    release:
+      name: knowledge-base-staging
+    set:
+      env:
+        HUB_BACKENDS: "calendar=http://{{ .Release.Name }}-mcp-calendar:8000/mcp"
+        PLAIN: "no templating here"
+    asserts:
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: HUB_BACKENDS
+            value: "calendar=http://knowledge-base-staging-mcp-calendar:8000/mcp"
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: PLAIN
+            value: "no templating here"
+
+  - it: keeps non-string env values working
+    set:
+      env:
+        MCP_PORT: 8080
+        DEBUG: true
+    asserts:
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: MCP_PORT
+            value: "8080"
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: DEBUG
+            value: "true"
+
   - it: injects plain env vars
     set:
       env:
